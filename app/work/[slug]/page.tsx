@@ -17,12 +17,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <main className="project-page">
       <section className="project-hero shell">
-        <p className="section-number">{project.category} / {project.year}</p>
+        <p className="section-number">{project.category} / Selected work</p>
         <h1>{project.title}</h1>
         <div className="project-facts">
           <div><span>Story</span><p>{project.category}</p></div>
           <div><span>Location</span><p>{project.location}</p></div>
-          <div><span>Year</span><p>{project.year}</p></div>
+          <div><span>Coverage</span><p>Pan India</p></div>
         </div>
       </section>
 
@@ -31,7 +31,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </div>
 
       <section className="project-description shell">
-        <p className="section-number">About the story</p>
+        <p className="section-number">About the gallery</p>
         <p>{project.blurb}</p>
       </section>
 
@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </section>
 
       <section className="next-project shell">
-        <span>Next story</span>
+        <span>Next gallery</span>
         <Link href={`/work/${next.slug}`}>{next.title} <b>↗</b></Link>
       </section>
     </main>

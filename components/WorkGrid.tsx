@@ -10,10 +10,10 @@ export default function WorkGrid() {
   return (
     <section className="work-browser">
       <div className="work-toolbar">
-        <p>Selected stories</p>
+        <p>Selected work</p>
         <div className="view-switch" role="group" aria-label="Change work view">
-          <button className={mode === "grid" ? "active" : ""} onClick={() => setMode("grid")}>Grid</button>
-          <button className={mode === "index" ? "active" : ""} onClick={() => setMode("index")}>Index</button>
+          <button aria-pressed={mode === "grid"} className={mode === "grid" ? "active" : ""} onClick={() => setMode("grid")}>Grid</button>
+          <button aria-pressed={mode === "index"} className={mode === "index" ? "active" : ""} onClick={() => setMode("index")}>Index</button>
         </div>
       </div>
 
@@ -26,7 +26,7 @@ export default function WorkGrid() {
               </div>
               <div className="project-meta">
                 <h2>{project.title}</h2>
-                <p>{project.category} · {project.year}</p>
+                <p>{project.category} · {project.location}</p>
               </div>
             </Link>
           ))}
@@ -38,7 +38,7 @@ export default function WorkGrid() {
               <span>{String(i + 1).padStart(2, "0")}</span>
               <strong>{project.title}</strong>
               <em>{project.category}</em>
-              <small>{project.year}</small>
+              <small>{project.location}</small>
             </Link>
           ))}
         </div>

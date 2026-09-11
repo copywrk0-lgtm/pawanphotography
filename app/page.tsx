@@ -3,6 +3,13 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { projects } from "@/lib/projects";
 
+const moments = [
+  { src: "/images/groom-motion.jpg", alt: "Wedding celebration in motion" },
+  { src: "/images/lavender-portrait.jpg", alt: "Bridal portrait in lavender" },
+  { src: "/images/christian-collage.jpg", alt: "Wedding ceremony photographs" },
+  { src: "/images/portrait-collage.jpg", alt: "Wedding portrait collection" },
+];
+
 export default function Home() {
   return (
     <main>
@@ -12,29 +19,39 @@ export default function Home() {
           <div className="hero-shade" />
         </div>
         <div className="hero-copy">
-          <p className="hero-kicker">Wedding · Pre-Wedding · Events</p>
+          <p className="hero-kicker">Pawan Photography · Delhi / Pan India</p>
           <h1>Stories that<br />feel <i>lived in.</i></h1>
           <div className="hero-bottom">
-            <p>Delhi based.<br />Available Pan India.</p>
+            <p>Weddings · Pre-Weddings · Events</p>
             <Link href="/contact">Check your date <span>↗</span></Link>
           </div>
         </div>
         <span className="scroll-cue">Scroll ↓</span>
       </section>
 
+      <section className="service-strip" aria-label="Photography services and coverage">
+        <div className="shell service-strip-inner">
+          <span>Wedding</span>
+          <span>Pre-Wedding</span>
+          <span>Events</span>
+          <span>Photo + Film</span>
+          <span>Available Pan India</span>
+        </div>
+      </section>
+
       <Reveal>
         <section className="intro-section shell">
           <p className="section-number">01 / Approach</p>
           <div className="intro-copy">
-            <h2>Not just the ceremony.<br />The feeling around it.</h2>
-            <p>We photograph the quiet, imperfect and unscripted moments alongside the portraits you will frame. The result is less like a checklist and more like remembering the day.</p>
+            <h2>Polished portraits.<br />Honest in-betweens.</h2>
+            <p>Wedding, pre-wedding and event photography that keeps the portraits intentional and the real moments untouched. The aim is simple: photographs that still feel like your day.</p>
           </div>
         </section>
       </Reveal>
 
       <section className="home-projects shell">
         <div className="section-head">
-          <p className="section-number">02 / Selected stories</p>
+          <p className="section-number">02 / Selected work</p>
           <Link href="/work">View all work ↗</Link>
         </div>
         {projects.map((project, i) => (
@@ -47,12 +64,31 @@ export default function Home() {
               <div className="feature-copy">
                 <p>{project.category} · {project.location}</p>
                 <h3>{project.title}</h3>
-                <span>Open story ↗</span>
+                <span>Open gallery ↗</span>
               </div>
             </Link>
           </Reveal>
         ))}
       </section>
+
+      <Reveal>
+        <section className="moments-section">
+          <div className="shell moments-head">
+            <p className="section-number">03 / In between</p>
+            <h2>The frames between the poses.</h2>
+          </div>
+          <div className="moments-rail" aria-label="More photographs from Pawan Photography">
+            {moments.map((moment, i) => (
+              <figure className="moment-card" key={moment.src}>
+                <div className="moment-image">
+                  <Image src={moment.src} alt={moment.alt} fill sizes="(max-width: 759px) 78vw, 24vw" />
+                </div>
+                <figcaption>{String(i + 1).padStart(2, "0")}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
       <Reveal>
         <section className="statement-section">
@@ -61,16 +97,16 @@ export default function Home() {
           </div>
           <div className="statement-copy">
             <p>Photography & films for people who want their day to look beautiful without feeling staged.</p>
-            <Link href="/studio">Inside the studio ↗</Link>
+            <Link href="/studio">See the approach ↗</Link>
           </div>
         </section>
       </Reveal>
 
       <section className="cta-section shell">
-        <p className="section-number">03 / Start a story</p>
+        <p className="section-number">04 / Start a story</p>
         <div>
           <h2>Your date.<br />Your people.<br /><i>Your story.</i></h2>
-          <Link href="/contact" className="big-link">Tell us what you are planning <span>↗</span></Link>
+          <Link href="/contact" className="big-link">Check availability <span>↗</span></Link>
         </div>
       </section>
 

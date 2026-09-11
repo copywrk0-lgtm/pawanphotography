@@ -3,7 +3,6 @@ export type Project = {
   title: string;
   category: string;
   location: string;
-  year: string;
   cover: string;
   images: string[];
   blurb: string;
@@ -12,10 +11,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "red-rituals",
-    title: "Red Rituals",
+    title: "Wedding Story 01",
     category: "Wedding",
     location: "Delhi",
-    year: "2026",
     cover: "/images/bride-red-close.jpg",
     images: [
       "/images/bride-red-close.jpg",
@@ -25,14 +23,13 @@ export const projects: Project[] = [
       "/images/bride-shadow.jpg",
       "/images/bridal-hands.jpg"
     ],
-    blurb: "A study in vermilion, jewellery, movement and quiet in-between moments — photographed with an editorial eye but without losing the warmth of the ceremony."
+    blurb: "Bridal portraits, ceremony details and the quieter frames around the rituals — photographed with an editorial eye while keeping the day itself at the centre."
   },
   {
     slug: "two-hearts-one-love",
-    title: "Two Hearts, One Love",
+    title: "Pre-Wedding Story 01",
     category: "Pre-Wedding",
     location: "Delhi NCR",
-    year: "2026",
     cover: "/images/couple-dance.jpg",
     images: [
       "/images/couple-dance.jpg",
@@ -40,22 +37,22 @@ export const projects: Project[] = [
       "/images/prewedding-collage-1.jpg",
       "/images/prewedding-collage-2.jpg"
     ],
-    blurb: "Easy movement, soft light and portraits that feel like the couple — not poses repeated from somebody else’s shoot."
+    blurb: "Easy movement, soft light and portraits designed around the couple rather than a fixed list of poses."
   },
   {
     slug: "evening-in-motion",
-    title: "Evening in Motion",
+    title: "Celebration Story 01",
     category: "Celebration",
     location: "Delhi",
-    year: "2026",
     cover: "/images/bride-drums.jpg",
     images: [
       "/images/bride-drums.jpg",
       "/images/groom-motion.jpg",
       "/images/lavender-portrait.jpg",
       "/images/lavender-couple.jpg",
-      "/images/portrait-collage.jpg"
+      "/images/portrait-collage.jpg",
+      "/images/christian-collage.jpg"
     ],
-    blurb: "The loud part of a celebration: drums, dance floors, portraits between events and all the energy that disappears if you are a second too late."
+    blurb: "Drums, dance floors, portraits between events and the fast-moving moments that give a celebration its energy."
   }
 ];
