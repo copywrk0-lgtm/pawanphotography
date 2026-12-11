@@ -7,7 +7,8 @@ const whatsappNumber = "919711170297";
 export default function ContactPage() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const fields = [
       "Hello, I\'d like to enquire about photography / films.",
       `Name: ${form.get("name")}`,
@@ -18,7 +19,7 @@ export default function ContactPage() {
       `Details: ${form.get("message") || "Please share more details."}`,
     ];
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(fields.join("\n"))}`, "_blank", "noopener");
-    form.reset();
+    formElement.reset();
   }
 
   return (
