@@ -1,25 +1,42 @@
-const whatsappMessage = encodeURIComponent(`Hi Pawan, I'd like to check availability.\n\nDate:\nCity / venue:\nEvent type:\nCoverage days:`);
+"use client";
+
+import { FormEvent } from "react";
+
+const whatsappNumber = "919711170297";
 
 export default function ContactPage() {
-  const whatsappUrl = `https://wa.me/919870597637?text=${whatsappMessage}`;
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const fields = [
+      "Hello, I\'d like to enquire about photography / films.",
+      `Name: ${form.get("name")}`,
+      `Phone: ${form.get("phone")}`,
+      `Event: ${form.get("event")}`,
+      `Date: ${form.get("date") || "Not decided yet"}`,
+      `City / venue: ${form.get("location") || "Not specified"}`,
+      `Details: ${form.get("message") || "Please share more details."}`,
+    ];
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(fields.join("\n"))}`, "_blank", "noopener");
+    form.reset();
+  }
 
   return (
     <main className="contact-page shell">
       <section className="contact-intro">
         <p className="section-number">Enquiries / Bookings</p>
         <h1>Tell us about<br /><i>your day.</i></h1>
-        <p>Send the date, city or venue, event type and number of coverage days. That is enough to start checking availability.</p>
+        <p>Share a few details about your celebration and we will get back to you.</p>
       </section>
-
-      <section className="contact-card">
-        <div><span>WhatsApp</span><a href={whatsappUrl} target="_blank" rel="noreferrer">+91 98705 97637 ↗</a></div>
-        <div><span>Instagram</span><a href="https://www.instagram.com/pawanphotography_5" target="_blank" rel="noreferrer">@pawanphotography_5 ↗</a></div>
-        <div><span>Coverage</span><p>Delhi · Available Pan India</p></div>
-      </section>
-
-      <a className="whatsapp-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
-        <span>Check availability</span><b>WhatsApp ↗</b>
-      </a>
+      <form className="contact-card" onSubmit={submit}>
+        <label>Your name<input name="name" required placeholder="Your name" /></label>
+        <label>Phone number<input name="phone" type="tel" required placeholder="Your number" /></label>
+        <label>Event type<select name="event" defaultValue="" required><option value="" disabled>Choose an event</option><option>Wedding</option><option>Pre-wedding</option><option>Events</option><option>Other</option></select></label>
+        <label>Event date<input name="date" type="date" /></label>
+        <label>City / venue<input name="location" placeholder="City / venue" /></label>
+        <label>Tell us about your plans<textarea name="message" rows={4} placeholder="A little about your celebration..." /></label>
+        <button className="whatsapp-cta" type="submit"><span>Send enquiry</span><b>WhatsApp ↗</b></button>
+      </form>
     </main>
   );
 }
