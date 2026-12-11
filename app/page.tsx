@@ -113,7 +113,7 @@ export default function Home() {
       <footer className="footer shell">
         <div className="footer-brand">PAWAN <span>PHOTOGRAPHY</span></div>
         <div><p>Delhi · Available Pan India</p><p>Wedding · Pre-Wedding · Events</p></div>
-        <div><a href="https://www.instagram.com/pawanphotography_5" target="_blank" rel="noreferrer">Instagram ↗</a><Link href="/contact">Enquire ↗</Link></div>
+        <div><Link href="/contact">Enquire ↗</Link></div>
       </footer>
     </main>
   );
