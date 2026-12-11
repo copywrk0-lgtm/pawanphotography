@@ -80,7 +80,7 @@ export default function SiteHeader() {
         <div className="menu-bottom">
           <p>Wedding · Pre-Wedding · Events</p>
           <p>Delhi · Available Pan India</p>
-          <a tabIndex={tabIndex} href="https://www.instagram.com/pawanphotography_5" target="_blank" rel="noreferrer">Instagram ↗</a>
+          
         </div>
       </div>
     </>
